@@ -1,0 +1,59 @@
+Rekliq, copyright (C) 2026 vextazy
+GNU General Public License 3.0, without any warranty.
+https://github.com/vextazy/Rekliq
+
+This program uses the work of other people. Thank you to all of them.
+
+danser-go by Sebastian Krajewski (Wieku)
+Renders the replays. GNU General Public License 3.0.
+https://github.com/Wieku/danser-go
+Rekliq downloads it from its official page on the first start, together with FFmpeg, BASS and libyuv.
+Full license: https://github.com/Wieku/danser-go/blob/0.11.0/LICENSE
+Authors of its graphics and fonts: https://github.com/Wieku/danser-go/blob/0.11.0/CREDITS.md
+
+FFmpeg by the FFmpeg developers
+Writes the video files. GNU General Public License 3.0 or later.
+https://ffmpeg.org
+
+BASS by Un4seen Developments
+Plays and mixes the sound inside danser. Free for non commercial use.
+https://www.un4seen.com
+
+libyuv by The LibYuv Project Authors
+Converts colors inside danser. BSD 3 Clause License.
+https://chromium.googlesource.com/libyuv/libyuv
+
+Avalonia by the AvaloniaUI contributors
+The program window. MIT License.
+https://avaloniaui.net
+
+NAudio by Mark Heath and contributors
+Sound of the preview. MIT License.
+https://github.com/naudio/NAudio
+
+CommunityToolkit.Mvvm by the .NET Foundation and contributors
+MIT License.
+https://github.com/CommunityToolkit/dotnet
+
+Realm by MongoDB and Realm contributors
+Reads the osu!lazer library. Apache License 2.0.
+https://github.com/realm/realm-dotnet
+
+MongoDB.Bson by MongoDB and Remotion.Linq by rubicon IT
+Used by Realm. Apache License 2.0.
+https://github.com/mongodb/mongo-csharp-driver
+https://github.com/re-motion/Relinq
+
+SharpCompress by Adam Hathcock and contributors
+Reads the data of replays. MIT License.
+https://github.com/adamhathcock/sharpcompress
+
+.NET by the .NET Foundation and contributors
+MIT License.
+https://dotnet.microsoft.com
+
+Inter by The Inter Project Authors
+The font of the program. SIL Open Font License 1.1.
+https://rsms.me/inter
+
+This program is not made or endorsed by osu! or ppy Pty Ltd.

@@ -1,0 +1,279 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Rekliq.App.ViewModels"
+        xmlns:views="using:Rekliq.App.Views"
+        x:Class="Rekliq.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="{Binding AppName}"
+        Icon="/Assets/app.ico"
+        Width="1180" Height="740" MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="40"
+        DragDrop.AllowDrop="True">
+  <Grid RowDefinitions="40,*,68" ColumnDefinitions="272,*">
+    <StackPanel Orientation="Horizontal" Spacing="9" Margin="22,0" VerticalAlignment="Center" IsHitTestVisible="False">
+      <Path Data="{StaticResource Logo}" Fill="{DynamicResource Ink}" Stretch="Uniform" Height="16" VerticalAlignment="Center" />
+      <TextBlock Classes="head" Text="{Binding AppName}" VerticalAlignment="Center" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto,Auto" Margin="12,4,12,0">
+      <StackPanel Spacing="2">
+        <Button Classes="tab" Classes.active="{Binding IsQueue}" Command="{Binding ShowPageCommand}"
+                CommandParameter="{x:Static vm:Page.Queue}" AutomationProperties.Name="{Binding T.Queue}">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Text="{Binding QueueCount}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource QueueIcon}" />
+              <TextBlock Text="{Binding T.Queue}" />
+            </StackPanel>
+          </DockPanel>
+        </Button>
+        <Button Classes="tab" Classes.active="{Binding IsDone}" Command="{Binding ShowPageCommand}"
+                CommandParameter="{x:Static vm:Page.Done}" AutomationProperties.Name="{Binding T.Done}">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Text="{Binding FinishedCount}" />
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource DoneIcon}" />
+              <TextBlock Text="{Binding T.Done}" />
+            </StackPanel>
+          </DockPanel>
+        </Button>
+        <Button Classes="tab" Classes.active="{Binding IsSettings}" Command="{Binding ShowPageCommand}"
+                CommandParameter="{x:Static vm:Page.Settings}" AutomationProperties.Name="{Binding T.Settings}">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Path Classes="icon" Data="{StaticResource SettingsIcon}" />
+            <TextBlock Text="{Binding T.Settings}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+
+      <DockPanel Grid.Row="1" Margin="10,20,0,8" IsVisible="{Binding IsWork}">
+        <Button DockPanel.Dock="Right" Command="{Binding AddCommand}" Content="{Binding T.Add}" />
+        <TextBlock Classes="head" Text="{Binding ListTitle}" VerticalAlignment="Center" />
+      </DockPanel>
+
+      <ListBox x:Name="ReplayList" Grid.Row="2" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}"
+               IsVisible="{Binding IsWork}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.KeyBindings>
+          <KeyBinding Gesture="Delete" Command="{Binding RemoveCommand}" />
+        </ListBox.KeyBindings>
+        <ListBox.ContextFlyout>
+          <MenuFlyout>
+            <MenuItem Header="{Binding T.Remove}" Command="{Binding RemoveCommand}" InputGesture="Delete" />
+          </MenuFlyout>
+        </ListBox.ContextFlyout>
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:ReplayItem">
+            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="3" ColumnSpacing="10">
+              <TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FullTitle}" />
+              <TextBlock Grid.Column="1" Classes="soft" Text="{Binding Mods}" />
+              <TextBlock Grid.Row="1" Classes="soft" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Row="1" Grid.Column="1" Classes="soft" Text="{Binding Status}" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Grid.Row="2" Classes="soft" Margin="10,8" TextWrapping="Wrap" Text="{Binding T.NoVideos}"
+                 IsVisible="{Binding ShowNoVideos}" />
+
+      <Border Grid.Row="3" Height="52" Margin="0,8,0,0" CornerRadius="8" Background="{DynamicResource Stage}" IsVisible="{Binding IsWork}">
+        <TextBlock Classes="soft" Text="{Binding T.DropHere}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+      </Border>
+      <StackPanel Grid.Row="4">
+        <Button Margin="0,8,0,0" HorizontalAlignment="Stretch" Command="{Binding CopyCrashCommand}"
+                Content="{Binding T.CopyCrash}" IsVisible="{Binding HasCrash}" />
+        <Button Margin="0,8,0,0" HorizontalAlignment="Stretch" Command="{Binding DownloadUpdateCommand}"
+                Content="{Binding UpdateText}" IsVisible="{Binding HasUpdate}" />
+      </StackPanel>
+    </Grid>
+
+    <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,288" IsVisible="{Binding IsWork}">
+      <Border CornerRadius="10" Background="{DynamicResource Stage}" Padding="20,0">
+        <Panel>
+          <Grid RowDefinitions="52,Auto,*,Auto" IsVisible="{Binding HasSelection}">
+            <DockPanel VerticalAlignment="Center">
+              <TextBlock DockPanel.Dock="Right" Classes="soft" Text="{Binding PreviewStatus}" Margin="16,0,0,0" />
+              <TextBlock Classes="head" Text="{Binding Selected.FullTitle}" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+            <Border Grid.Row="1" Margin="0,0,0,14" Padding="14,10" CornerRadius="8"
+                    Background="{DynamicResource Panel}" IsVisible="{Binding HasProblem}">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="14,0,0,0" Command="{Binding RetryCommand}"
+                        Content="{Binding T.TryAgain}" IsVisible="{Binding CanTryAgain}" VerticalAlignment="Center" />
+                <Path DockPanel.Dock="Left" Classes="icon" Data="{StaticResource AlertIcon}" Margin="0,0,10,0" />
+                <TextBlock Text="{Binding ProblemText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              </DockPanel>
+            </Border>
+            <Image Grid.Row="2" Source="{Binding Preview}" Stretch="Uniform" />
+            <Grid Grid.Row="3" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="12" Height="64" IsVisible="{Binding IsQueue}">
+              <Button Command="{Binding PlayCommand}" MinWidth="116" VerticalAlignment="Center"
+                      AutomationProperties.Name="{Binding PlayText}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Path Classes="icon solid" Data="{StaticResource PlayIcon}" IsVisible="{Binding !IsPlaying}" />
+                  <Path Classes="icon solid" Data="{StaticResource StopIcon}" IsVisible="{Binding IsPlaying}" />
+                  <TextBlock Text="{Binding PlayText}" />
+                </StackPanel>
+              </Button>
+              <TextBlock Grid.Column="1" Text="{Binding PreviewClock}" VerticalAlignment="Center" />
+              <views:Timeline Grid.Column="2" Height="32" Classes.off="{Binding !CanEdit}"
+                              Minimum="{Binding PreviewStart}" Maximum="{Binding PreviewLength}" Value="{Binding PreviewTime}"
+                              Start="{Binding RangeStart}" End="{Binding RangeEnd}" IsEnabled="{Binding CanEdit}"
+                              VerticalAlignment="Center" AutomationProperties.Name="{Binding T.Position}" />
+              <TextBlock Grid.Column="3" Text="{Binding PreviewTotal}" VerticalAlignment="Center" />
+            </Grid>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" Margin="0,16" IsVisible="{Binding IsDone}">
+              <Button Command="{Binding OpenVideoCommand}" Content="{Binding T.OpenVideo}" />
+              <Button Command="{Binding ShowInFolderCommand}" Content="{Binding T.ShowInFolder}" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasSelection}">
+            <Path Classes="icon large" Data="{StaticResource DropIcon}" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding T.DropTitle}" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" />
+            <Button Command="{Binding AddCommand}" Content="{Binding T.ChooseFile}" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Panel>
+      </Border>
+
+      <ScrollViewer Grid.Column="1" IsEnabled="{Binding CanEdit}">
+        <StackPanel Margin="20,10" Spacing="18">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="head" Text="{Binding T.Picture}" />
+            <ComboBox ItemsSource="{Binding Sizes}" SelectedItem="{Binding Size}" AutomationProperties.Name="{Binding T.Resolution}" />
+            <Grid ColumnDefinitions="86,*" ColumnSpacing="10">
+              <StackPanel Spacing="5">
+                <TextBlock Classes="soft" Text="FPS" />
+                <ComboBox ItemsSource="{Binding FpsChoices}" SelectedItem="{Binding Fps}" AutomationProperties.Name="FPS" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Classes="soft" Text="{Binding T.Quality}" />
+                <ComboBox ItemsSource="{Binding Qualities}" SelectedItem="{Binding Quality}"
+                          AutomationProperties.Name="{Binding T.Quality}" />
+              </StackPanel>
+            </Grid>
+            <StackPanel>
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding BackgroundDim, StringFormat={}{0}%}" />
+                <TextBlock Classes="soft" Text="{Binding T.BackgroundDim}" />
+              </DockPanel>
+              <Slider Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding BackgroundDim}"
+                      AutomationProperties.Name="{Binding T.BackgroundDim}" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="12">
+            <TextBlock Classes="head" Text="{Binding T.Skin}" />
+            <ComboBox ItemsSource="{Binding Skins}" SelectedItem="{Binding Skin}" AutomationProperties.Name="{Binding T.Skin}" />
+            <StackPanel>
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding CursorSize, StringFormat={}{0}%}" />
+                <TextBlock Classes="soft" Text="{Binding T.CursorSize}" />
+              </DockPanel>
+              <Slider Minimum="50" Maximum="200" TickFrequency="10" IsSnapToTickEnabled="True"
+                      Value="{Binding CursorSize}" AutomationProperties.Name="{Binding T.CursorSize}" />
+            </StackPanel>
+            <ComboBox ItemsSource="{Binding Interfaces}" SelectedItem="{Binding InterfaceStyle}"
+                      AutomationProperties.Name="{Binding T.InterfaceStyle}" />
+            <Grid ColumnDefinitions="*,130" RowDefinitions="Auto,Auto">
+              <CheckBox IsChecked="{Binding ShowPp}" Content="{Binding T.PpCounter}" IsEnabled="{Binding HasInterface}" />
+              <CheckBox Grid.Column="1" IsChecked="{Binding ShowKeys}" Content="{Binding T.Keys}" IsEnabled="{Binding HasInterface}" />
+              <CheckBox Grid.Row="1" IsChecked="{Binding ShowHits}" Content="{Binding T.Hits}"
+                        IsEnabled="{Binding HasInterface}" ToolTip.Tip="100, 50, miss" />
+              <CheckBox Grid.Row="1" Grid.Column="1" IsChecked="{Binding Storyboard}" Content="Storyboard"
+                        ToolTip.Tip="{Binding T.Storyboard}" />
+            </Grid>
+          </StackPanel>
+          <StackPanel Spacing="12">
+            <TextBlock Classes="head" Text="{Binding T.Sound}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+              <StackPanel>
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding MusicVolume, StringFormat={}{0}%}" />
+                  <TextBlock Classes="soft" Text="{Binding T.Music}" />
+                </DockPanel>
+                <Slider Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding MusicVolume}"
+                        AutomationProperties.Name="{Binding T.Music}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding HitsoundVolume, StringFormat={}{0}%}" />
+                  <TextBlock Classes="soft" Text="{Binding T.Hitsounds}" />
+                </DockPanel>
+                <Slider Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" Value="{Binding HitsoundVolume}"
+                        AutomationProperties.Name="{Binding T.Hitsounds}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <Border Grid.Row="1" Grid.Column="1" Margin="0,0,12,0" CornerRadius="10" Background="{DynamicResource Stage}"
+            IsVisible="{Binding IsSettings}">
+      <ScrollViewer>
+        <StackPanel Margin="28,22" MaxWidth="620" HorizontalAlignment="Left" Spacing="18">
+          <TextBlock Text="{Binding T.Settings}" FontSize="18" FontWeight="SemiBold" />
+          <Grid ColumnDefinitions="200,400" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="14">
+            <TextBlock Classes="soft" Text="{Binding T.Language}" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+                      AutomationProperties.Name="{Binding T.Language}" />
+            <TextBlock Grid.Row="1" Classes="soft" Text="{Binding T.OsuFolder}" VerticalAlignment="Center" />
+            <DockPanel Grid.Row="1" Grid.Column="1">
+              <Button DockPanel.Dock="Right" Command="{Binding ChangeOsuFolderCommand}" Content="{Binding T.Change}" Margin="12,0,0,0" />
+              <TextBlock Text="{Binding OsuFolderText}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center"
+                         ToolTip.Tip="{Binding OsuFolderText}" />
+            </DockPanel>
+            <TextBlock Grid.Row="2" Classes="soft" Text="{Binding T.LazerFolder}" VerticalAlignment="Center" />
+            <DockPanel Grid.Row="2" Grid.Column="1">
+              <Button DockPanel.Dock="Right" Command="{Binding ChangeLazerFolderCommand}" Content="{Binding T.Change}" Margin="12,0,0,0" />
+              <TextBlock Text="{Binding LazerFolderText}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center"
+                         ToolTip.Tip="{Binding LazerFolderText}" />
+            </DockPanel>
+            <TextBlock Grid.Row="3" Classes="soft" Text="{Binding T.OutputFolder}" VerticalAlignment="Center" />
+            <DockPanel Grid.Row="3" Grid.Column="1">
+              <Button DockPanel.Dock="Right" Command="{Binding ChangeOutputFolderCommand}" Content="{Binding T.Change}" Margin="8,0,0,0" />
+              <Button DockPanel.Dock="Right" Command="{Binding OpenOutputFolderCommand}" Content="{Binding T.Open}" Margin="12,0,0,0" />
+              <TextBlock Text="{Binding OutputFolder}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center"
+                         ToolTip.Tip="{Binding OutputFolder}" />
+            </DockPanel>
+            <TextBlock Grid.Row="4" Classes="soft" Text="{Binding T.Encoding}" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding Encoders}" SelectedItem="{Binding Encoder}"
+                      IsEnabled="{Binding CanEdit}" AutomationProperties.Name="{Binding T.Encoding}" />
+          </Grid>
+          <StackPanel>
+            <CheckBox IsChecked="{Binding ShowResults}" Content="{Binding T.ResultsScreen}" IsEnabled="{Binding CanEdit}" />
+            <CheckBox IsChecked="{Binding OpenFolderWhenDone}" Content="{Binding T.OpenFolderWhenDone}" />
+            <CheckBox IsChecked="{Binding DownloadMaps}" Content="{Binding T.DownloadMaps}" />
+            <CheckBox IsChecked="{Binding LowPriority}" Content="{Binding T.LowPriority}" />
+            <CheckBox IsChecked="{Binding CheckUpdates}" Content="{Binding T.CheckUpdates}" />
+          </StackPanel>
+          <StackPanel Spacing="6" Margin="0,14,0,0">
+            <TextBlock Classes="head" Text="{Binding T.About}" />
+            <TextBlock Text="{Binding AppVersion}" />
+            <TextBlock Classes="soft" Text="{Binding AuthorText}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+              <Button Command="{Binding OpenDiscordCommand}" Content="Discord" IsVisible="{Binding HasDiscord}" />
+              <Button Command="{Binding OpenLicensesCommand}" Content="{Binding T.Licenses}" />
+              <Button Command="{Binding CopyReportCommand}" Content="{Binding T.CopyReport}" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="*,248" ColumnSpacing="24" Margin="22,0,20,0">
+      <StackPanel VerticalAlignment="Center" Spacing="7">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Classes="soft" Text="{Binding ProgressText}" IsVisible="{Binding IsWorking}" />
+          <TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+        <ProgressBar Value="{Binding Progress}" Maximum="100" />
+      </StackPanel>
+      <Button Grid.Column="1" Classes="main" Classes.busy="{Binding IsRendering}"
+              Command="{Binding ToggleRenderCommand}" Content="{Binding RenderText}" HorizontalAlignment="Stretch"
+              VerticalAlignment="Center" />
+    </Grid>
+  </Grid>
+</Window>

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <InnoVersion>6.7.3</InnoVersion>
+    <AppProject>$(MSBuildThisFileDirectory)../src/App/App.csproj</AppProject>
+    <AppFiles>$(MSBuildThisFileDirectory)obj/app/</AppFiles>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageDownload Include="Tools.InnoSetup" Version="[$(InnoVersion)]" />
+  </ItemGroup>
+  <Target Name="Installer" DependsOnTargets="Restore">
+    <XmlPeek XmlInputPath="$(AppProject)" Query="/Project/PropertyGroup/Version/text()">
+      <Output TaskParameter="Result" PropertyName="AppVersion" />
+    </XmlPeek>
+    <RemoveDir Directories="$(AppFiles)" />
+    <Exec Command="dotnet publish &quot;$(AppProject)&quot; -c Release -r win-x64 --self-contained -o &quot;$(AppFiles.TrimEnd('/'))&quot;" />
+    <Exec Command="&quot;$(NuGetPackageRoot)tools.innosetup/$(InnoVersion)/tools/ISCC.exe&quot; /Qp /DAppVersion=$(AppVersion) &quot;$(MSBuildThisFileDirectory)rekliq.iss&quot;" />
+  </Target>
+</Project>

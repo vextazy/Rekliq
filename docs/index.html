@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekliq: osu! replays to video</title>
+<meta name="description" content="A free Windows program that turns osu! and osu!lazer replays into mp4 videos. No account, no limits, no watermark.">
+<meta name="theme-color" content="#161617">
+<meta property="og:title" content="Rekliq">
+<meta property="og:description" content="Turn your osu! replays into videos. Free, no account, no watermark.">
+<meta property="og:image" content="https://vextazy.github.io/Rekliq/logo.png">
+<meta property="og:url" content="https://vextazy.github.io/Rekliq/">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+  <h1><img src="mark.svg" alt="" width="26" height="26">Rekliq</h1>
+  <p>osu! replays to mp4</p>
+  <a class="download" href="https://github.com/vextazy/Rekliq/releases/latest/download/Rekliq-setup.exe">Download</a>
+  <p class="soft" data-release>Windows 10 and 11, 39 MB</p>
+  <nav>
+    <a href="https://discord.gg/sDmQwDGDfn">Discord</a>
+    <a href="https://github.com/vextazy/Rekliq">Source code</a>
+    <a href="https://github.com/vextazy/Rekliq/releases">All versions</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="slot film" data-kind="video" data-src="media/demo.mp4" data-alt="Eight short plays rendered with Rekliq, each with a different skin">docs/media/demo.mp4</div>
+
+  <div class="text">
+    <p>Rekliq makes videos from osu! replays. Drop an .osr file on the window and it finds the map and your skins. If the map is missing, it gets downloaded.</p>
+    <p>You see a preview before anything is rendered, so you can fix the background dim or the cursor first. You can also mark just one part of the play and render only that.</p>
+  </div>
+
+  <div class="slot" data-kind="image" data-src="media/main.png" data-alt="The Rekliq window with a queue of replays and a preview">docs/media/main.png</div>
+
+  <dl>
+    <dt>Game</dt><dd>osu! and osu!lazer, standard mode only</dd>
+    <dt>Video</dt><dd>720p to 4K, or vertical 1080 × 1920</dd>
+    <dt>Rendering</dt><dd>On your graphics card or processor, one replay or a whole queue</dd>
+    <dt>Price</dt><dd>Free. There is no account and no watermark</dd>
+    <dt>Privacy</dt><dd>Replays and videos stay on your computer. Rekliq goes online for the danser engine on the first start, then only for missing maps and new versions, and you can turn both off</dd>
+  </dl>
+
+  <div class="text">
+    <h2>If Windows blocks the installer</h2>
+    <p>Windows warns about new programs without a paid certificate. Click More info, then Run anyway.</p>
+    <h2>If something breaks</h2>
+    <p>Open Settings in Rekliq, click Copy error details and paste them on <a href="https://discord.gg/sDmQwDGDfn">Discord</a>. Your name and folders are removed from the text.</p>
+  </div>
+
+  <footer>
+    <p>Made by vextazy. Replays are rendered by <a href="https://github.com/Wieku/danser-go">danser</a> by Wieku. Licensed under <a href="https://github.com/vextazy/Rekliq/blob/main/LICENSE">GPL 3.0</a>.</p>
+    <p>Not made or endorsed by osu! or ppy Pty Ltd.</p>
+  </footer>
+</main>
+<script src="page.js"></script>
+</body>
+</html>

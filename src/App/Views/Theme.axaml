@@ -1,0 +1,182 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:views="using:Rekliq.App.Views" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <StreamGeometry x:Key="Logo">F0 M715 280A215 215 0 0 1 930 495A215 215 0 0 1 780.53 699.77Q765 704.1 775.83 716.1L938.66 896.52A44 44 0 0 1 906 970L784.56 970A54 54 0 0 1 744.47 952.18L566.77 755.28A16 16 0 0 0 554.89 750L513 750A16 16 0 0 0 497 766L497 916A54 54 0 0 1 443 970L356 970A54 54 0 0 1 302 916L302 334A54 54 0 0 1 356 280ZM481.6 382.6A26 26 0 0 1 520.28 359.89L757.41 492.3A26 26 0 0 1 757.41 537.7L520.28 670.11A26 26 0 0 1 481.6 647.4Z</StreamGeometry>
+    <StreamGeometry x:Key="QueueIcon">M2 3.5H14M2 8H7M2 12.5H7M10.25 7.5L14.25 10.25L10.25 13Z</StreamGeometry>
+    <StreamGeometry x:Key="DoneIcon">M14.25 8A6.25 6.25 0 1 1 1.75 8A6.25 6.25 0 1 1 14.25 8ZM5.25 8.25L7.25 10.25L10.75 6.25</StreamGeometry>
+    <StreamGeometry x:Key="SettingsIcon">M2 4.5H8.5M12.5 4.5H14M12.5 4.5A2 2 0 1 1 8.5 4.5A2 2 0 1 1 12.5 4.5ZM2 11.5H3.5M7.5 11.5H14M7.5 11.5A2 2 0 1 1 3.5 11.5A2 2 0 1 1 7.5 11.5Z</StreamGeometry>
+    <StreamGeometry x:Key="PlayIcon">M4.5 3L13 8L4.5 13Z</StreamGeometry>
+    <StreamGeometry x:Key="StopIcon">M4 4H12V12H4Z</StreamGeometry>
+    <StreamGeometry x:Key="AlertIcon">M14.25 8A6.25 6.25 0 1 1 1.75 8A6.25 6.25 0 1 1 14.25 8ZM8 4.75V8.5M8 11.1V11.2</StreamGeometry>
+    <StreamGeometry x:Key="DropIcon">M28 5H14A4 4 0 0 0 10 9V39A4 4 0 0 0 14 43H34A4 4 0 0 0 38 39V15ZM28 5V15H38M24 21V34M18.5 28.5L24 34L29.5 28.5</StreamGeometry>
+    <SolidColorBrush x:Key="Stage" Color="#0B0B0C" />
+    <SolidColorBrush x:Key="Panel" Color="#161617" />
+    <SolidColorBrush x:Key="Field" Color="#29292B" />
+    <SolidColorBrush x:Key="FieldHover" Color="#343437" />
+    <SolidColorBrush x:Key="Hover" Color="#1F1F21" />
+    <SolidColorBrush x:Key="Ink" Color="#F0F0F1" />
+    <SolidColorBrush x:Key="Soft" Color="#A1A1A6" />
+    <SolidColorBrush x:Key="Bright" Color="#E9E9EB" />
+    <SolidColorBrush x:Key="OnBright" Color="#111112" />
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUnchecked" Color="#29292B" />
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPointerOver" Color="#343437" />
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundFillUncheckedPressed" Color="#343437" />
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUnchecked" Color="Transparent" />
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="CheckBoxCheckBackgroundStrokeUncheckedPressed" Color="Transparent" />
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundChecked" Color="#111112" />
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPointerOver" Color="#111112" />
+    <SolidColorBrush x:Key="CheckBoxCheckGlyphForegroundCheckedPressed" Color="#111112" />
+    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#29292B" />
+    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="Transparent" />
+    <Thickness x:Key="ComboBoxDropdownBorderThickness">0</Thickness>
+  </Styles.Resources>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Panel}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="TextBlock.soft"><Setter Property="Foreground" Value="{DynamicResource Soft}" /></Style>
+  <Style Selector="TextBlock.head">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="Path.icon">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Stroke" Value="{Binding $self.(TextElement.Foreground)}" />
+    <Setter Property="StrokeThickness" Value="1.6" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Path.solid"><Setter Property="Fill" Value="{Binding $self.(TextElement.Foreground)}" /></Style>
+  <Style Selector="Path.large">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Stroke" Value="{DynamicResource Soft}" />
+    <Setter Property="StrokeThickness" Value="2.5" />
+  </Style>
+
+  <Style Selector="Button">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource FieldHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+    <Setter Property="Foreground" Value="#6B6B70" />
+  </Style>
+  <Style Selector="Button.tab">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource Soft}" />
+    <Setter Property="Height" Value="34" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="Button.tab:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+  </Style>
+  <Style Selector="Button.tab.active">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+  </Style>
+  <Style Selector="Button.tab.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+  </Style>
+  <Style Selector="Button.main">
+    <Setter Property="Background" Value="{DynamicResource Bright}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnBright}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Height" Value="38" />
+  </Style>
+  <Style Selector="Button.main:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="White" />
+    <Setter Property="Foreground" Value="{DynamicResource OnBright}" />
+  </Style>
+  <Style Selector="Button.main.busy">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+  </Style>
+  <Style Selector="Button.main.busy:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource FieldHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+  </Style>
+
+  <Style Selector="ComboBox">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="MinHeight" Value="34" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="MaxDropDownHeight" Value="360" />
+  </Style>
+  <Style Selector="ComboBox:pointerover /template/ Border#Background">
+    <Setter Property="Background" Value="{DynamicResource FieldHover}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+  </Style>
+  <Style Selector="ComboBox /template/ Border#PopupBorder">
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+  </Style>
+  <Style Selector="CheckBox">
+    <Setter Property="MinHeight" Value="30" />
+    <Setter Property="Padding" Value="8,0,0,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="ProgressBar">
+    <Setter Property="MinHeight" Value="5" />
+    <Setter Property="Height" Value="5" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="Foreground" Value="{DynamicResource Bright}" />
+  </Style>
+
+  <Style Selector="views|Timeline">
+    <Setter Property="Track" Value="{DynamicResource Field}" />
+    <Setter Property="Range" Value="{DynamicResource Soft}" />
+    <Setter Property="Handle" Value="{DynamicResource Bright}" />
+    <Setter Property="Gap" Value="{DynamicResource Stage}" />
+  </Style>
+  <Style Selector="views|Timeline.off"><Setter Property="Opacity" Value="0.4" /></Style>
+  <Style Selector="MenuFlyoutPresenter">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+
+  <Style Selector="ListBox">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="ListBoxItem">
+    <Setter Property="Padding" Value="10,9" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Hover}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+    <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+  </Style>
+  <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource Field}" />
+  </Style>
+</Styles>
